@@ -3,14 +3,20 @@
   <h1>Pd Music</h1>
   <p><b>Ad-Free Music Streaming &amp; Offline Player — Netflix Black &amp; Red Liquid Glass Edition</b></p>
   <p><b>Made by PD Bhai ❤️❤️</b></p>
+  <p>
+    <a href="https://pd.bhai-stream.workers.dev/"><b>🌐 Official Download Website (Cloudflare)</b></a>
+    &nbsp;•&nbsp;
+    <a href="https://t.me/krishna8602pd"><b>💬 Telegram Support (@krishna8602pd)</b></a>
+  </p>
 </div>
 
 ---
 
 ## Download
 
-- **Latest Release APK**: [Download Pd Music APK](https://github.com/thakur-pd/pd-music/releases/latest)
-- **Telegram Support**: [@krishna8602pd](https://t.me/krishna8602pd)
+- **Official Cloudflare Download Website (Pd Stream & Pd Music)**: https://pd.bhai-stream.workers.dev/
+- **Latest Pd Music APK (v1.0.1)**: https://github.com/thakur-pd/pd-music/releases/download/v1.0.1/Pd-Music-v1.0.1.apk
+- **All Releases**: https://github.com/thakur-pd/pd-music/releases/latest
 
 ---
 
@@ -46,12 +52,13 @@
 
 ## Contact & Support
 
+- **Download Website**: https://pd.bhai-stream.workers.dev/
 - **Telegram**: [@krishna8602pd](https://t.me/krishna8602pd)
 - **GitHub Issues**: [thakur-pd/pd-music/issues](https://github.com/thakur-pd/pd-music/issues)
 
 ---
 
 <div align="center">
-  <p><b>Made by PD Bhai ❤️❤️</b></p>
+  <p><b>Made by PD Bhai ❤️❤️</b> • <a href="https://pd.bhai-stream.workers.dev/">pd.bhai-stream.workers.dev</a></p>
   <p>Licensed under <a href="LICENSE">GPL-3.0</a></p>
 </div>
