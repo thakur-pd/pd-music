@@ -2199,7 +2199,7 @@ fun getAllSearchableSettings(): List<SearchableSetting> {
         ),
         SearchableSetting(
           "High Quality (320kbps) Music",
-          "Visit 320kbps.echomusic.fun for setup guide",
+          "Configure high-quality extension audio",
           "Extensions",
           "settings/extensions",
         ),

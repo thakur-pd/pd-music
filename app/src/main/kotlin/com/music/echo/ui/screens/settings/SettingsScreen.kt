@@ -40,6 +40,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -47,9 +48,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
+import echo.music.iad1tya.BuildConfig
 import echo.music.iad1tya.LocalPlayerAwareWindowInsets
 import echo.music.iad1tya.R
-import echo.music.iad1tya.echomusic.updater.getUpdateAvailableState
 import echo.music.iad1tya.ui.component.IconButton
 import echo.music.iad1tya.ui.component.Material3SettingsGroup
 import echo.music.iad1tya.ui.component.Material3SettingsItem
@@ -77,6 +78,7 @@ fun SettingsScreen(
   highlightKey: String? = null,
 ) {
   val context = LocalContext.current
+  val uriHandler = LocalUriHandler.current
 
   var searchQuery by rememberSaveable { mutableStateOf("") }
   var selectedCategory by rememberSaveable { mutableStateOf(SettingsCategory.ALL) }
@@ -125,12 +127,12 @@ fun SettingsScreen(
         ),
       )
     }
-    if (matches("echo connect", "sync", "desktop", "pair")) {
+    if (matches("echo connect", "pd connect", "sync", "desktop", "pair")) {
       add(
         Material3SettingsItem(
-          isHighlighted = (highlightKey == "Echo Connect"),
+          isHighlighted = (highlightKey == "Echo Connect" || highlightKey == "Pd Connect"),
           icon = painterResource(R.drawable.ic_echo_connect),
-          title = { Text("Echo Connect") },
+          title = { Text("Pd Connect") },
           description = { Text("Pair with Desktop, sync account, playlists & playback") },
           onClick = { navController.navigate("settings/echo_connect") },
         ),
@@ -157,11 +159,11 @@ fun SettingsScreen(
         ),
       )
     }
-    if (matches("echo wrapped", "wrapped", "replay")) {
+    if (matches("echo wrapped", "pd wrapped", "wrapped", "replay")) {
       add(
         Material3SettingsItem(
           icon = painterResource(R.drawable.ic_echo_wrapped),
-          title = { Text("Echo Wrapped") },
+          title = { Text("Pd Wrapped") },
           description = { Text("Your year in sound & personal music recap") },
           onClick = { navController.navigate("wrapped") },
         ),
@@ -338,6 +340,16 @@ fun SettingsScreen(
               }
             }
           },
+        ),
+      )
+    }
+    if (matches("contact support", "support", "telegram", "pd bhai", "@krishna8602pd")) {
+      add(
+        Material3SettingsItem(
+          icon = painterResource(R.drawable.ic_telegram_new),
+          title = { Text("Contact Support (Telegram)") },
+          description = { Text("Made by PD Bhai ❤️❤️ • @krishna8602pd") },
+          onClick = { uriHandler.openUri("https://t.me/krishna8602pd") },
         ),
       )
     }
@@ -581,6 +593,55 @@ fun SettingsScreen(
           scrollState = scrollState,
           items = systemItems,
         )
+      }
+    }
+
+    Spacer(modifier = Modifier.height(16.dp))
+
+    Surface(
+      modifier = Modifier.fillMaxWidth(),
+      shape = RoundedCornerShape(20.dp),
+      color = Color(0xFF0E0E0E),
+      border = BorderStroke(1.dp, Color(0xFFE50914).copy(alpha = 0.45f)),
+    ) {
+      Column(
+        modifier = Modifier.fillMaxWidth().padding(18.dp),
+      ) {
+        Text(
+          text = "Pd Music v${BuildConfig.VERSION_NAME}",
+          style = MaterialTheme.typography.titleMedium,
+          fontWeight = FontWeight.ExtraBold,
+          color = Color.White,
+        )
+        Spacer(modifier = Modifier.height(4.dp))
+        Text(
+          text = "Netflix Black & Red Liquid Glass Edition",
+          style = MaterialTheme.typography.bodySmall,
+          color = Color(0xFFB8B8C6),
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        Text(
+          text = "Made by PD Bhai ❤️❤️",
+          style = MaterialTheme.typography.titleMedium,
+          fontWeight = FontWeight.Bold,
+          color = Color(0xFFE50914),
+        )
+        Spacer(modifier = Modifier.height(12.dp))
+        Button(
+          onClick = { uriHandler.openUri("https://t.me/krishna8602pd") },
+          shape = RoundedCornerShape(12.dp),
+          colors =
+            ButtonDefaults.buttonColors(
+              containerColor = Color(0xFFE50914),
+              contentColor = Color.White,
+            ),
+          modifier = Modifier.fillMaxWidth(),
+        ) {
+          Text(
+            text = "Contact Support (@krishna8602pd)",
+            fontWeight = FontWeight.Bold,
+          )
+        }
       }
     }
 

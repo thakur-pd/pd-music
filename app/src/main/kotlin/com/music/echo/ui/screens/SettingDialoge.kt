@@ -115,32 +115,7 @@ fun SettingDialoge(
           .padding(bottom = 32.dp, start = 16.dp, end = 16.dp),
       verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-      // New Release Section
-      if (!dismissDesktopBanner) {
-        Column(modifier = Modifier.fillMaxWidth()) {
-          if (isNothing) {
-            NothingSectionHeader(
-              title = "NEW RELEASE",
-              showLiveDot = true,
-              modifier = Modifier.padding(bottom = 8.dp),
-            )
-          } else {
-            Text(
-              text = "NEW RELEASE",
-              style = MaterialTheme.typography.labelLarge,
-              color = MaterialTheme.colorScheme.primary,
-              modifier = Modifier.padding(start = 12.dp, bottom = 6.dp),
-            )
-          }
-          DesktopReleaseBannerCard(
-            onClick = {
-              uriHandler.openUri("https://desktop.echomusic.fun/")
-              onDismissRequest()
-            },
-            onDismiss = { onDismissDesktopBannerChange(true) },
-          )
-        }
-      }
+      // External desktop release banner removed in standalone Pd Music build.
 
       // Account Group
       Material3SettingsGroup(
